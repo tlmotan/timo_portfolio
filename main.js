@@ -77,9 +77,9 @@
 (() => {
   const btn = document.getElementById('lede-toggle'), more = document.getElementById('lede-more');
   btn.addEventListener('click', () => {
-    more.hidden = !more.hidden;
-    btn.setAttribute('aria-expanded', !more.hidden);
-    document.getElementById('lede-label').textContent = more.hidden ? 'Show more' : 'Show less';
+    const open = more.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    document.getElementById('lede-label').textContent = open ? 'Show less' : 'Show more';
   });
 })();
  (() => {
