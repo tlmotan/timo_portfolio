@@ -51,6 +51,21 @@
     items.forEach(li => { li.hidden = b.dataset.k !== 'all' && li.dataset.k !== b.dataset.k; });
   }));
 })();
+(() => {   // Journal sort: one button flips between newest first and oldest first, by each entry's <time datetime>
+  const btn = document.getElementById('log-sort'), log = document.getElementById('log');
+  if (!btn || !log) return;
+  const date = li => { const t = li.querySelector('time[datetime]'); return t ? t.getAttribute('datetime') : ''; };
+  function sort(asc){
+    const items = [...log.querySelectorAll(':scope > li')];
+    items.sort((a, b) => asc ? date(a).localeCompare(date(b)) : date(b).localeCompare(date(a)));
+    log.append(...items);
+    btn.dataset.order = asc ? 'asc' : 'desc';
+    btn.querySelector('span').textContent = asc ? 'Oldest first' : 'Newest first';
+    btn.setAttribute('aria-label', asc ? 'Sort order: oldest first. Switch to newest first.' : 'Sort order: newest first. Switch to oldest first.');
+  }
+  btn.addEventListener('click', () => sort(btn.dataset.order !== 'asc'));
+  sort(false);
+})();
 (() => {   // Journal: an entry with a <template class="detail"> opens in a dialog; its id doubles as a shareable #link
   const dlg = document.getElementById('je'), $ = id => document.getElementById(id);
   const entries = [...document.querySelectorAll('#log li')].filter(li => li.querySelector('template.detail'));

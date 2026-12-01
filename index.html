@@ -35,13 +35,14 @@
   <div class="lede">
     <p>Software Engineer Intern at <a href="https://www.westerndigital.com/en-ap">Western Digital</a>.</p>
     <div id="lede-more"><div class="lede-more-inner">
-      <p>I'm currently studying Bachelor of Computer Science (Advanced Computer Science) at Monash University.</p>
-      <p>Beyond the classroom, I've always been interested in the NBA, the gym, photography, and solving the Rubik's Cube. Now I'm looking to gain more industry experience through internships and remote roles.</p>
+      <p>I'm a 3rd year student, studying Bachelor of Computer Science (Advanced Computer Science) at Monash University.</p>
+      <p>Outside of work and the classroom, I like to research how backend systems work and reimplement them as a way of learning. Recently, I started working on <a href="https://github.com/tlmotan/locus" target="_blank" rel="noopener">Locus</a>, a ride-matching engine written in Go, kind of like how Grab matches passengers with nearby drivers.</p>
+      <p>I also like to hit the gym, solve the Rubik's Cube, and play basketball.</p>
     </div></div>
     <button class="lede-toggle" id="lede-toggle" type="button" aria-expanded="false" aria-controls="lede-more"><span id="lede-label">Show more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
   <!-- <p class="lede">This site is where I write up what I build, the decisions behind it, and the parts that went wrong. </p> -->
-  <div class="now"><b>Now</b><span>Building JalanFlow, a simulator that identifies bottlenecks in road lanes. Offers a solution.<time>Nov 2026</time></span></div>
+  <div class="now"><b>Now</b><span>Building <a href="https://github.com/tlmotan/locus" target="_blank" rel="noopener">Locus</a>, a ride-matching engine written in Go.<time>Dec 2026</time></span></div>
   <!-- <div class="links">
       <a class="primary" href="#work">Read the case studies</a>
       <a class="gh" href="https://github.com/tlmotan"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub · tlmotan<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
@@ -156,14 +157,19 @@
 </div></section>
 
 <section id="journal"><div class="wrap">
-  <h2>Journal</h2>
+  <div class="log-head">
+    <h2>Journal</h2>
+    <button class="sort" id="log-sort" type="button" aria-label="Sort order: newest first. Switch to oldest first."><span>Newest first</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  </div>
   <p class="sub">Short dated notes: experiments, debugging stories, and things I learned the hard way.</p>
-  <div class="filters" role="group" aria-label="Filter entries">
-    <button id="f-all" data-k="all" aria-pressed="true">All</button>
-    <button id="f-decision" data-k="decision" aria-pressed="false">Decisions</button>
-    <button id="f-debugging" data-k="debugging" aria-pressed="false">Debugging</button>
-    <button id="f-experiment" data-k="experiment" aria-pressed="false">Experiments</button>
-    <button id="f-lesson" data-k="lesson" aria-pressed="false">Lessons</button>
+  <div class="log-bar">
+    <div class="filters" role="group" aria-label="Filter entries">
+      <button id="f-all" data-k="all" aria-pressed="true">All</button>
+      <button id="f-decision" data-k="decision" aria-pressed="false">Decisions</button>
+      <button id="f-debugging" data-k="debugging" aria-pressed="false">Debugging</button>
+      <button id="f-experiment" data-k="experiment" aria-pressed="false">Experiments</button>
+      <button id="f-lesson" data-k="lesson" aria-pressed="false">Lessons</button>
+    </div>
   </div>
   <ul class="log" id="log">
     <!-- Card: put a photo in .cover as <img src="..." alt="">, or <code> labels for a text cover. Read time is worked out from the entry's text. -->
@@ -187,32 +193,29 @@
         <p>I now ask a different first question. Not "which algorithm fits this?" but "what does this model leave out, and how would I check its answer against the real thing?"</p>
       </template>
     </li>
-    <li data-k="decision" id="no-framework">
-      <div class="cover" aria-hidden="true"><code>index.html</code><code>styles.css</code><code>main.js</code></div>
+    <li data-k="decision" id="locus-haversine">
+      <div class="cover" aria-hidden="true"><code>main.go</code><code>driver.go</code><code>passenger.go</code></div>
       <span class="kind">Decision</span>
-      <a href="#no-framework">Why I rebuilt my portfolio without a framework</a>
-      <p class="one">Three files, no build step, and what I gave up for it.</p>
-      <p class="meta"><time datetime="2026-11-25">25 Nov 2026</time> · <span class="read"></span></p>
+      <a href="#locus-haversine">Why Locus measures distance with Haversine</a>
+      <p class="one">The first real decision in a ride-matching engine: how far away is the driver?</p>
+      <p class="meta"><time datetime="2026-12-01">1 Dec 2026</time> · <span class="read"></span></p>
       <template class="detail">
-        <p>This site is three files: <code>index.html</code>, <code>styles.css</code> and <code>main.js</code>. There is no framework, no bundler and no <code>node_modules</code> folder. To run it, you open the HTML file.</p>
-        <h4>Why</h4>
-        <p>A portfolio is one page of mostly text and a few photos. I didn't want a build step standing between me and fixing a typo, and I didn't want to come back in a year to a project that no longer installs.</p>
-        <p>It was also a good excuse to see how far the browser gets on its own. Further than I expected:</p>
+        <p><a href="https://github.com/tlmotan/locus" target="_blank" rel="noopener">Locus</a> is a ride-matching engine I'm writing in Go, kind of like how Grab matches passengers with nearby drivers. I'm building it to learn how backend systems like this work by reimplementing one myself.</p>
+        <p>It is very early. Right now there are drivers, passengers, and one function that matters: how far is this passenger from that driver?</p>
+        <h4>Why Pythagoras fails</h4>
+        <p>The obvious answer is to treat latitude and longitude as x and y and use Pythagoras. That breaks because degrees aren't a fixed distance. One degree of longitude shrinks as you move away from the equator, so plugging raw lat/lng into Pythagoras mixes up units.</p>
+        <h4>What I considered</h4>
         <ul>
-          <li>The case studies and this journal entry open in a native <code>&lt;dialog&gt;</code>, which handles the backdrop, the Esc key and focus for me.</li>
-          <li>The long-form content sits in <code>&lt;template&gt;</code> tags and is cloned in when you open it.</li>
-          <li>Dark mode is CSS variables plus one small script that remembers your choice.</li>
-          <li>The project carousel is about thirty lines of JavaScript.</li>
+          <li><strong>Flat approximation.</strong> Scale the degrees first, then use Pythagoras. Fast, and quite accurate for short trips near the equator, like in the Klang Valley.</li>
+          <li><strong>Haversine.</strong> Calculates the distance between two points on a curved surface, treating Earth as a sphere.</li>
+          <li><strong>Vincenty.</strong> More precise, because it treats Earth as slightly squashed rather than a perfect sphere.</li>
         </ul>
-        <h4>What I gave up</h4>
-        <ul>
-          <li><strong>Components.</strong> The social icons are pasted into both the header and the footer. Change one and I have to remember the other.</li>
-          <li><strong>Writing in Markdown.</strong> Every entry, including this one, is hand-written HTML.</li>
-          <li><strong>An image pipeline.</strong> I resize and compress photos myself before adding them.</li>
-          <li><strong>Separate pages.</strong> Everything lives in one file, so it grows with every project and entry I add.</li>
-        </ul>
-        <h4>Would I do it again?</h4>
-        <p>For a site this size, yes. Deploying is a <code>git push</code>, and nothing can go out of date. If the journal grows past a handful of entries, the hand-written HTML will be the first thing to go, probably for a small script that turns Markdown files into pages.</p>
+        <p>I went with Haversine.</p>
+        <h4>Checking it</h4>
+        <p>I ran it from KLCC (3.1579, 101.7116) to Sunway Pyramid (3.0731, 101.6070). It returned 14.96 km, which matches my hand calculation.</p>
+        <h4>The trade-off</h4>
+        <p>Haversine costs several trig operations per driver. That's fine for the three drivers I have now, but it may lag at around 100,000. I haven't tested that yet.</p>
+        <p>When it does become a problem, the fix probably isn't a faster formula. It's a grid or spatial index, so the engine doesn't measure the distance to every driver in the first place. That's the next decision.</p>
       </template>
     </li>
   </ul>

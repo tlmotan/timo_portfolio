@@ -729,11 +729,53 @@ dialog.zoom[open] {
   }
 }
 /* Journal */
+.log-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 6px;
+}
+.log-head h2 {
+  margin: 0;
+}
+.log-bar {
+  margin: 0 0 16px;
+}
 .filters {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
-  margin: 0 0 16px;
+}
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 12px var(--mono);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sort:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+.sort svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+.sort[data-order="asc"] svg {
+  transform: rotate(180deg);
 }
 .filters button {
   font: 12px var(--mono);
