@@ -8,66 +8,70 @@
 }
 /* Layout: same zinc app-style UI as the live site; one reading column, journal sits right after projects */
 :root {
-  --bg: #f5f7ff;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --fg: #0a1230;
-  --muted: #56617f;
-  --line: #d3dcf8;
-  --line-strong: #9fb5f6;
-  --soft: #eaeffe;
+  --fg: #18181b;
+  --muted: #71717a;
+  --line: #e4e4e7;
+  --line-strong: #a1a1aa;
+  --soft: #f4f4f5;
   --ok: #16a34a;
   --warn: #b45309;
-  --accent: #1f5bff;
-  --accent-hover: #1746d6;
-  --on-accent: #ffffff;
-  --link: #1746d6;
-  --ring: #1f5bff;
-  --glow: rgba(31, 91, 255, 0.16);
-  --glow-far: rgba(31, 91, 255, 0.07);
+  --accent: #18181b;
+  --accent-hover: #3f3f46;
+  --on-accent: #fafafa;
+  --link: #18181b;
+  --ring: #18181b;
+  --glow: transparent;
+  --glow-far: transparent;
   --grain: 0.05;
-  --lift: rgba(31, 91, 255, 0.25);
+  --lift: rgba(0, 0, 0, 0.18);
   --body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --radius: 10px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #050812;
-    --surface: #0a1022;
-    --fg: #f4f1ea;
-    --muted: #9ba7c6;
-    --line: #1b2a5c;
-    --line-strong: #2c4bb5;
-    --soft: #0d1530;
+    --bg: #09090b;
+    --surface: #111113;
+    --fg: #fafafa;
+    --muted: #a1a1aa;
+    --line: #27272a;
+    --line-strong: #52525b;
+    --soft: #18181b;
     --ok: #4ade80;
     --warn: #fbbf24;
-    --accent-hover: #3d73ff;
-    --link: #7ba2ff;
-    --ring: #7ba2ff;
-    --glow: rgba(31, 91, 255, 0.6);
-    --glow-far: rgba(31, 91, 255, 0.16);
+    --accent: #fafafa;
+    --accent-hover: #d4d4d8;
+    --on-accent: #09090b;
+    --link: #fafafa;
+    --ring: #fafafa;
+    --glow: transparent;
+    --glow-far: transparent;
     --grain: 0.07;
-    --lift: rgba(31, 91, 255, 0.4);
+    --lift: rgba(0, 0, 0, 0.5);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #050812;
-  --surface: #0a1022;
-  --fg: #f4f1ea;
-  --muted: #9ba7c6;
-  --line: #1b2a5c;
-  --line-strong: #2c4bb5;
-  --soft: #0d1530;
+  --bg: #09090b;
+  --surface: #111113;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --line-strong: #52525b;
+  --soft: #18181b;
   --ok: #4ade80;
   --warn: #fbbf24;
-  --accent-hover: #3d73ff;
-  --link: #7ba2ff;
-  --ring: #7ba2ff;
-  --glow: rgba(31, 91, 255, 0.6);
-  --glow-far: rgba(31, 91, 255, 0.16);
+  --accent: #fafafa;
+  --accent-hover: #d4d4d8;
+  --on-accent: #09090b;
+  --link: #fafafa;
+  --ring: #fafafa;
+  --glow: transparent;
+  --glow-far: transparent;
   --grain: 0.07;
-  --lift: rgba(31, 91, 255, 0.4);
+  --lift: rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }
 html {
@@ -613,7 +617,7 @@ dialog.cs {
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
 }
 dialog.cs::backdrop {
-  background: rgba(3, 6, 18, 0.7);
+  background: rgba(0, 0, 0, 0.7);
 }
 dialog.cs[open] {
   animation: pop 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -751,7 +755,7 @@ dialog.zoom {
   cursor: zoom-out;
 }
 dialog.zoom::backdrop {
-  background: rgba(3, 6, 18, 0.9);
+  background: rgba(0, 0, 0, 0.9);
 }
 dialog.zoom img {
   display: block;
@@ -1246,4 +1250,380 @@ footer .social-icons svg {
 .social-icons svg.fill {
   fill: currentColor;
   stroke: none;
+}/* Locus diagram: hand-drawn SVG on a dotted grid. Monochrome, with one subtle blue for the step being walked */
+.locus-shot,
+.ld-wrap {
+  --ld-accent: #2f6db5;
+  --ld-accent-soft: rgba(47, 109, 181, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.locus-shot, .ld-wrap) {
+    --ld-accent: #8cc2ee;
+    --ld-accent-soft: rgba(140, 194, 238, 0.08);
+  }
+}
+:root[data-theme="dark"] :is(.locus-shot, .ld-wrap) {
+  --ld-accent: #8cc2ee;
+  --ld-accent-soft: rgba(140, 194, 238, 0.08);
+}
+.locus-shot,
+.ld-scroll {
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+.locus-shot {
+  padding: 8px 12px;
+}
+.ld {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--mono);
+}
+.ld-lane {
+  fill: var(--muted);
+  opacity: 0.7;
+}
+.ld-box rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  transition: stroke 0.3s, fill 0.3s;
+}
+.ld-t {
+  fill: var(--fg);
+  transition: fill 0.3s;
+}
+.ld-s,
+.ld-l {
+  fill: var(--muted);
+}
+.ld-box.cur rect {
+  stroke: var(--ld-accent);
+  fill: var(--ld-accent-soft);
+}
+.ld-box.cur .ld-t,
+.ld-box.cur .ld-s {
+  fill: var(--ld-accent);
+}
+.ld-e {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 5;
+  transition: stroke 0.3s;
+}
+.ld-e.lit,
+.ld.static .ld-e:not(.ld-amb) {
+  stroke: var(--ld-accent);
+}
+.ld-e.lit,
+.ld-amb {
+  animation: ld-march 0.9s linear infinite;
+}
+.ld-amb {
+  animation-duration: 2.4s;
+}
+@keyframes ld-march {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+.ld-n {
+  fill: var(--ld-accent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.ld-n.shown,
+.ld.static .ld-n {
+  opacity: 1;
+}
+.ld-dot,
+.ld-halo {
+  fill: var(--ld-accent);
+}
+.ld-halo {
+  opacity: 0.2;
+}
+.ld.static .ld-dot,
+.ld.static .ld-halo {
+  display: none;
+}
+.ld-wrap {
+  margin: 22px 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.ld-scroll {
+  overflow-x: auto;
+  padding: 8px;
+}
+.ld-scroll:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.ld-wrap figcaption {
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.ld-full {
+  min-width: 640px;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-e {
+    animation: none !important;
+  }
+}
+/* Project pages (projects/<name>/): back link, breadcrumb, big title, meta line, boxed figure, then the write-up */
+.proj-top .back {
+  font: 13px var(--mono);
+}
+.proj .wrap {
+  padding-block: 56px 72px;
+}
+.crumb {
+  margin: 0;
+  font: 13px var(--mono);
+  color: var(--muted);
+}
+.crumb span {
+  color: var(--fg);
+}
+.proj h1 {
+  margin: 14px 0 0;
+  font: 700 clamp(2.4rem, 7vw, 3.6rem)/1.05 var(--body);
+  letter-spacing: -0.03em;
+}
+.proj-sub {
+  margin: 14px 0 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.proj-meta {
+  margin-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.proj-meta .src {
+  display: flex;
+  gap: 16px;
+}
+.proj-meta a {
+  color: var(--fg);
+  text-decoration: none;
+}
+.proj-meta a:hover {
+  text-decoration: underline;
+}
+.proj .ld-wrap,
+.proj-fig {
+  margin: 32px 0 8px;
+}
+.proj-fig {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.proj-fig img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.proj .cs-points {
+  font-size: 15px;
+  margin-top: 24px;
+}
+.proj .cs-gallery img {
+  cursor: auto;
+}
+a.more-hint {
+  text-decoration: none;
+}
+/* Project page sections: evidence-first. Stat tiles cite the command behind each number; decisions read problem → considered → evidence → trade-off */
+.proj-intro {
+  margin: 28px 0 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.tiles {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--line);
+}
+.tile {
+  padding: 18px 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tile + .tile {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.tile b {
+  font: 500 1.5rem/1.2 var(--body);
+  letter-spacing: -0.02em;
+}
+.tile span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.tile code {
+  margin-top: auto;
+  padding-top: 8px;
+  font: 11px var(--mono);
+  color: var(--muted);
+  opacity: 0.75;
+}
+.ps {
+  margin-top: 56px;
+}
+.ps > h2 {
+  display: block;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font: 400 13px var(--mono);
+  color: var(--muted);
+}
+.ps > h2::after {
+  display: none;
+}
+.ps > h2 small {
+  margin-left: 6px;
+  opacity: 0.7;
+}
+.ps h3 {
+  margin: 0;
+  font: 600 15px/1.4 var(--body);
+}
+.ps p,
+.ps dd,
+.ps li {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ps code {
+  font: 0.92em var(--mono);
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  grid-row: span 2;
+  font: 12px/1.9 var(--mono);
+  color: var(--muted);
+}
+.steps p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.dec + .dec {
+  margin-top: 32px;
+}
+.dec dl {
+  margin: 10px 0 0;
+  display: grid;
+}
+.dec dl > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+.dec dt {
+  font: 11px/2.1 var(--mono);
+  color: var(--muted);
+}
+.dec dd {
+  margin: 0;
+  min-width: 0;
+}
+.ev {
+  width: 100%;
+  margin: 2px 0 10px;
+  border-collapse: collapse;
+  font: 12px/1.5 var(--mono);
+}
+.ev th,
+.ev td {
+  text-align: left;
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.ev th {
+  font-weight: 400;
+  color: var(--muted);
+}
+.dash {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.dash li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+}
+.dash li::before {
+  content: "—";
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .tile + .tile {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+  }
+  .dec dl > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+/* Locus diagram icons: Lucide line icons plus Go and Redis marks, monochrome until the dot reaches their box */
+.ld-ic {
+  color: var(--muted);
+  transition: color 0.3s;
+  overflow: visible;
+}
+.ld-ic:not(.brand) * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ld-ic.brand * {
+  fill: currentColor;
+}
+.ld-box.cur .ld-ic {
+  color: var(--ld-accent);
 }

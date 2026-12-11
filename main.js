@@ -1,5 +1,47 @@
+// Locus diagram: a dot walks one ride request along the arrows listed in data-flow ("id" forward, "id:r" back),
+// lighting each box it reaches. Runs only while the diagram is on screen; shows the whole path at once for reduced motion.
+window.locusFlow = svg => {
+  if (svg.dataset.flowing) return; svg.dataset.flowing = '1';
+  const steps = svg.dataset.flow.split(' ').map(t => { const [id, r] = t.split(':'); const p = svg.getElementById(id); return { p, from: r ? p.dataset.b : p.dataset.a, to: r ? p.dataset.a : p.dataset.b, id }; });
+  const dot = svg.querySelector('.ld-dot'), halo = svg.querySelector('.ld-halo'), speed = +svg.dataset.speed || 300;
+  const box = id => svg.querySelector(`[data-box="${id}"]`);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    svg.classList.add('static');
+    
+    return;
+  }
+  let i = 0, dist = 0, wait = 0, last = 0, raf = 0, len = 0;
+  const reset = () => { svg.querySelectorAll('.on, .cur, .lit, .shown').forEach(e => e.classList.remove('on', 'cur', 'lit', 'shown')); };
+  const place = pt => { for (const c of [dot, halo]) { c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); } };
+  const cur = id => { svg.querySelectorAll('.cur').forEach(e => e.classList.remove('cur')); const b = box(id); b.classList.add('on', 'cur'); };
+  function start(){
+    const s = steps[i]; len = s.p.getTotalLength(); dist = 0;
+    if (i === 0) reset();
+    cur(s.from); svg.querySelectorAll('.lit').forEach(e => e.classList.remove('lit')); s.p.classList.add('lit');
+    svg.querySelectorAll(`[data-step="${s.id}"]`).forEach(e => e.classList.add('shown'));
+  }
+  function tick(now){
+    if (!svg.isConnected) { io.disconnect(); return; }
+    const dt = Math.min(now - (last || now), 50) / 1000; last = now;
+    if (wait > 0) { wait -= dt; if (wait <= 0) { i = (i + 1) % steps.length; start(); } }
+    else {
+      const s = steps[i]; dist = Math.min(len, dist + speed * dt);
+      const r = s.from !== s.p.dataset.a;   // walking the arrow backwards
+      place(s.p.getPointAtLength(r ? len - dist : dist));
+      if (dist >= len) { cur(s.to); wait = i === steps.length - 1 ? 1.4 : 0.28; }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  const io = new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(raf); last = 0;
+    if (!svg.isConnected) io.disconnect(); else if (e.isIntersecting) raf = requestAnimationFrame(tick);
+  });
+  start(); io.observe(svg);
+};
+document.querySelectorAll('svg.ld').forEach(window.locusFlow);
 (() => {
-  const root = document.getElementById('carousel'), slides = [...root.querySelectorAll('.slide')], dots = document.getElementById('dots');
+  const root = document.getElementById('carousel'); if (!root) return;
+  const slides = [...root.querySelectorAll('.slide')], dots = document.getElementById('dots');
   const n = slides.length; let cur = 0;
   slides.forEach((_, i) => { const b = document.createElement('button'); b.id = 'dot-' + i; b.setAttribute('aria-label', 'Show project ' + (i+1)); b.onclick = () => go(i); dots.appendChild(b); });
   function go(i){
@@ -15,29 +57,14 @@
   document.getElementById('prev').onclick = () => go(cur - 1);
   document.getElementById('next').onclick = () => go(cur + 1);
   let swiped = false;
-  const dlg = document.getElementById('cs');
-  function openCase(s){
-    const q = sel => s.querySelector(sel);
-    document.getElementById('cs-shot').innerHTML = q('.shot').innerHTML;
-    document.getElementById('cs-title').textContent = q('h3').textContent;
-    document.getElementById('cs-one').innerHTML = q('.one').innerHTML;
-    document.getElementById('cs-stack').innerHTML = q('.stack').innerHTML;
-    const body = document.getElementById('cs-body'); body.replaceChildren(q('template.detail').content.cloneNode(true));
-    dlg.querySelectorAll('#cs-shot img, .cs-gallery img').forEach(im => { im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', 'Enlarge photo: ' + im.alt); });
-    dlg.showModal();
-  }
-  // Photo zoom: a second dialog stacked on top of the case study
-  const zoom = document.getElementById('zoom'), zoomImg = document.getElementById('zoom-img');
-  const zoomable = e => e.target.closest('#cs-shot img, .cs-gallery img');
-  function openZoom(im){ zoomImg.src = im.currentSrc || im.src; zoomImg.alt = im.alt; zoom.showModal(); }
-  dlg.addEventListener('click', e => { const im = zoomable(e); if (im) openZoom(im); });
-  dlg.addEventListener('keydown', e => { const im = zoomable(e); if (im && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openZoom(im); } });
-  zoom.addEventListener('click', () => zoom.close());   // click anywhere (photo or backdrop) to zoom back out
-  document.getElementById('cs-close').onclick = () => dlg.close();
-  dlg.addEventListener('close', () => document.getElementById('cs-body').replaceChildren());   // stops any playing video
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  slides.forEach(s => s.addEventListener('click', () => { if (swiped) { swiped = false; return; } if (s.dataset.pos === '-1') go(cur - 1); else if (s.dataset.pos === '1') go(cur + 1); else if (s.dataset.pos === '0') openCase(s); }));
-  root.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = slides.find(s => s.dataset.pos === '0'); if (a) openCase(a); } });
+  const open = s => { location.href = s.dataset.href; };
+  slides.forEach(s => s.addEventListener('click', e => {
+    const link = e.target.closest('a');
+    if (swiped) { swiped = false; e.preventDefault(); return; }
+    if (s.dataset.pos !== '0') { e.preventDefault(); go(cur + (s.dataset.pos === '-1' ? -1 : 1)); return; }
+    if (!link && !e.metaKey && !e.ctrlKey) open(s);   // the whole active card is clickable; the "View case study" link keeps cmd/ctrl-click for a new tab
+  }));
+  root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === root) { const a = slides.find(s => s.dataset.pos === '0'); if (a) open(a); } });
   root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
   let x0 = null;
   root.addEventListener('pointerdown', e => { x0 = e.clientX; });
@@ -68,6 +95,7 @@
 })();
 (() => {   // Journal: an entry with a <template class="detail"> opens in a dialog; its id doubles as a shareable #link
   const dlg = document.getElementById('je'), $ = id => document.getElementById(id);
+  if (!dlg) return;
   const entries = [...document.querySelectorAll('#log li')].filter(li => li.querySelector('template.detail'));
   entries.forEach(li => {   // read time at ~200 words a minute
     const words = li.querySelector('template.detail').content.textContent.trim().split(/\s+/).length;
@@ -91,6 +119,7 @@
 })();
 (() => {
   const btn = document.getElementById('lede-toggle'), more = document.getElementById('lede-more');
+  if (!btn) return;
   btn.addEventListener('click', () => {
     const open = more.classList.toggle('open');
     btn.setAttribute('aria-expanded', open);
